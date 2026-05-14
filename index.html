@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サポートブック | 株式会社Lean on Me</title>
+<style>
+  :root {
+    --navy: #ec8c94;
+    --navy-dark: #d26770;
+    --navy-light: #f2a8ae;
+    --beige: #fdf3f4;
+    --beige-dark: #f7dfe2;
+    --ink: #434343;
+    --ink-soft: #7a7a7a;
+    --line: #efefef;
+    --accent: #ec8c94;
+    --green: #5aa377;
+    --red: #c84a4a;
+    --bg: #fbf7f7;
+    --card: #ffffff;
+    --shadow: 0 4px 20px rgba(236, 140, 148, 0.10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 17px; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 700; color: var(--ink); }
+
+  /* ====== ヘッダー ====== */
+  .app-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .app-header .brand { display: flex; align-items: center; gap: 12px; }
+  .app-header .brand-mark {
+    width: 38px; height: 38px;
+    background: var(--beige);
+    color: var(--navy);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .app-header .brand-name { font-size: 14px; opacity: 0.9; }
+  .app-header .brand-title { font-size: 18px; font-weight: 700; letter-spacing: 0.02em; }
+  .app-header .header-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border: 0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* ====== 進捗バー ====== */
+  .progress-wrap {
+    background: var(--card);
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--beige-dark);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar > span {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, var(--navy-light), var(--accent));
+    transition: width 0.4s ease;
+  }
+  .save-indicator { display: flex; align-items: center; gap: 6px; }
+  .save-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+  /* ====== メインレイアウト ====== */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 20px 120px;
+  }
+
+  /* ====== カード ====== */
+  .step-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .step-eyebrow {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .step-title {
+    font-size: 26px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .step-help {
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  /* ====== フィールド ====== */
+  .field { margin-bottom: 22px; }
+  .field-label {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .field-label .req {
+    color: var(--red);
+    font-size: 11px;
+    margin-left: 6px;
+    background: #fce9e6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+  .field-hint {
+    color: var(--ink-soft);
+    font-size: 13px;
+    margin-bottom: 8px;
+    margin-top: -4px;
+  }
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field input[type="email"],
+  .field input[type="date"],
+  .field input[type="number"],
+  .field input[type="time"],
+  .field textarea,
+  .field select {
+    width: 100%;
+    font-size: 17px;
+    padding: 14px 16px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: 0;
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 4px rgba(236, 140, 148, 0.18);
+  }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .field-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .computed {
+    background: var(--beige);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ====== ラジオ・チェック ====== */
+  .choice-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice {
+    flex: 1 1 auto;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 18px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .choice:hover { border-color: var(--navy-light); background: #fafafa; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice.selected {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+  .choice-group.compact .choice { padding: 10px 14px; font-size: 14px; }
+
+  /* ====== スキルチェック表 ====== */
+  .skill-list { display: flex; flex-direction: column; gap: 8px; }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    background: #fafafa;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .skill-row .skill-name { font-size: 15px; }
+  .skill-buttons { display: flex; gap: 6px; }
+  .skill-btn {
+    width: 44px; height: 44px;
+    border: 2px solid var(--line);
+    background: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    transition: all 0.15s;
+  }
+  .skill-btn:hover { border-color: var(--navy-light); }
+  .skill-btn.active.maru { background: var(--green); border-color: var(--green); color: #fff; }
+  .skill-btn.active.sankaku { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .skill-btn.active.batsu { background: var(--red); border-color: var(--red); color: #fff; }
+  .skill-btn.active.hatena { background: var(--ink-soft); border-color: var(--ink-soft); color: #fff; }
+
+  /* ====== リスト（家族・通院など） ====== */
+  .list-items { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .list-item {
+    background: #fafafa;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+  }
+  .list-item .remove-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: transparent;
+    border: 0;
+    color: var(--red);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+  .list-item .remove-btn:hover { background: #fce9e6; }
+  .add-btn {
+    background: transparent;
+    border: 2px dashed var(--line);
+    color: var(--navy);
+    padding: 14px 20px;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .add-btn:hover { border-color: var(--navy); background: #fafafa; }
+
+  /* ====== ナビゲーション ====== */
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: 0;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(236, 140, 148, 0.3);
+  }
+  .btn-primary:hover { background: var(--navy-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--beige);
+    color: var(--ink);
+    border: 2px solid var(--beige-dark);
+  }
+  .btn-secondary:hover { background: var(--beige-dark); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 2px solid var(--line);
+  }
+  .btn-ghost:hover { background: #fafafa; color: var(--navy); }
+  .btn-accent {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover { background: #b58655; }
+
+  /* ====== 目次・スタート画面 ====== */
+  .toc-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: #fafafa;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .toc-item:hover { background: #fff; border-color: var(--navy-light); }
+  .toc-item .toc-num {
+    width: 40px; height: 40px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .toc-item .toc-name { flex: 1; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .toc-item .toc-status { font-size: 12px; color: var(--ink-soft); }
+  .toc-item.complete .toc-num { background: var(--green); }
+
+  .start-hero {
+    text-align: center;
+    padding: 20px 0 8px;
+  }
+  .start-hero h2 { font-size: 30px; margin-bottom: 8px; }
+  .start-hero p { color: var(--ink-soft); font-size: 16px; }
+
+  .info-card {
+    background: var(--beige);
+    padding: 18px 22px;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 15px;
+    color: var(--ink);
+    border-left: 4px solid var(--accent);
+  }
+
+  /* ====== 完了モーダル ====== */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(67, 67, 67, 0.55);
+    display: grid; place-items: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h3 { font-size: 22px; margin-bottom: 14px; }
+  .modal p { color: var(--ink-soft); margin-bottom: 18px; font-size: 15px; }
+  .modal .nav-buttons { margin-top: 24px; }
+
+  /* ====== 設定パネル ====== */
+  .settings-panel {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .settings-panel h3 { font-size: 18px; margin-bottom: 12px; }
+  .settings-panel code {
+    background: var(--beige);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  /* ====== モバイル対応 ====== */
+  @media (max-width: 600px) {
+    html { font-size: 16px; }
+    main { padding: 16px 12px 100px; }
+    .step-card { padding: 22px 20px; border-radius: 12px; }
+    .step-title { font-size: 22px; }
+    .app-header { padding: 12px 16px; }
+    .app-header .brand-title { font-size: 16px; }
+    .btn { padding: 14px 18px; font-size: 15px; }
+    .choice { min-width: 100px; padding: 12px 14px; font-size: 14px; }
+    .skill-btn { width: 40px; height: 40px; font-size: 16px; }
+  }
+
+  /* ====== 印刷用CSS ====== */
+  @media print {
+    .app-header, .progress-wrap, .nav-buttons, .modal-bg, .no-print { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    main { max-width: 100%; padding: 0; margin: 0; }
+    .print-only { display: block !important; }
+
+    .print-page {
+      page-break-after: always;
+      padding: 16mm;
+    }
+    .print-page:last-child { page-break-after: auto; }
+    .print-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .print-title-bar h2 {
+      font-size: 18pt; color: var(--navy);
+    }
+    .print-title-bar .meta { font-size: 9pt; color: #555; }
+    .print-section { margin-bottom: 14px; }
+    .print-section h3 {
+      background: var(--beige);
+      padding: 6px 10px;
+      font-size: 11pt;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 8px;
+    }
+    .print-grid {
+      display: grid;
+      grid-template-columns: 30% 70%;
+      gap: 0;
+      border-top: 1px solid #ccc;
+      border-left: 1px solid #ccc;
+    }
+    .print-grid > div {
+      padding: 6px 10px;
+      border-right: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+      font-size: 10pt;
+      min-height: 22px;
+    }
+    .print-grid .label { background: #f6f1e7; font-weight: 600; }
+    .print-grid .value-full { grid-column: 1 / -1; }
+    .print-list { margin-left: 18px; }
+    .print-cover {
+      text-align: center;
+      padding: 60mm 16mm;
+    }
+    .print-cover h1 { font-size: 36pt; color: var(--navy); margin-bottom: 30px; }
+    .print-cover .subtitle { font-size: 14pt; color: #555; margin-bottom: 80mm; }
+    .print-cover .footer { font-size: 11pt; color: #888; }
+  }
+  .print-only { display: none; }
+
+  /* hidden util */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header class="app-header no-print">
+  <div class="brand">
+    <div class="brand-mark">SB</div>
+    <div>
+      <div class="brand-name">株式会社 Lean on Me</div>
+      <div class="brand-title">サポートブック（医療・支援編）</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="App.goToc()">目次</button>
+    <button class="icon-btn" onclick="App.openSettings()">設定</button>
+  </div>
+</header>
+
+<!-- 進捗 -->
+<div class="progress-wrap no-print" id="progressWrap">
+  <div class="save-indicator"><span class="save-dot"></span><span id="saveStatus">自動保存しています</span></div>
+  <div class="progress-bar"><span id="progressFill" style="width:0%"></span></div>
+  <div id="progressText">0%</div>
+</div>
+
+<!-- メイン -->
+<main id="main">
+  <!-- ここに動的にレンダリング -->
+</main>
+
+<!-- 印刷専用エリア -->
+<div id="printArea" class="print-only"></div>
+
+<!-- スクリプト：データスキーマ -->
+<script>
+/* =========================================================
+   サポートブック データスキーマ
+   ========================================================= */
+const SCHEMA = {
+  sections: [
+    /* ============================================================
+       1. 基礎情報
+       ============================================================ */
+    {
+      id: 'basic',
+      title: '基本情報',
+      icon: '①',
+      description: 'お名前や生年月日など、基本的な情報を入力します。',
+      steps: [
+        {
+          id: 'b-name',
+          title: 'お名前を教えてください',
+          help: '正式なお名前と、普段呼ばれている呼び名をご記入ください。',
+          fields: [
+            { name: 'fullName', label: '氏名', type: 'text', required: true, placeholder: '例：山田 太郎' },
+            { name: 'nickname', label: '普段の呼び名', type: 'text', placeholder: '例：たろうくん' }
+          ]
+        },
+        {
+          id: 'b-basic',
+          title: '性別と生年月日',
+          fields: [
+            { name: 'gender', label: '性別', type: 'radio', options: ['男性','女性','その他','回答しない'] },
+            { name: 'birthDate', label: '生年月日', type: 'date' },
+            { name: 'age', label: '年齢', type: 'computed', formula: (data) => {
+              if (!data.birthDate) return '';
+              const b = new Date(data.birthDate);
+              const today = new Date();
+              let age = today.getFullYear() - b.getFullYear();
+              const m = today.getMonth() - b.getMonth();
+              if (m < 0 || (m === 0 && today.getDate() < b.getDate())) age--;
+              return age >= 0 ? age + ' 歳' : '';
+            } }
+          ]
+        },
+        {
+          id: 'b-blood',
+          title: '血液型',
+          fields: [
+            { name: 'bloodType', label: '血液型', type: 'radio', options: ['A','B','O','AB','不明'] },
+            { name: 'bloodRh', label: 'Rh', type: 'radio', options: ['+','-','不明'] }
+          ]
+        },
+        {
+          id: 'b-disability',
+          title: '主たる障がい・疾病',
+          help: '当てはまるものをタップしてください。複数選択できます。',
+          fields: [
+            { name: 'mainDisability', label: '主たる障がい、及び疾病（複数選択可）', type: 'checkbox',
+              options: [
+                '知的障がい（軽度）',
+                '知的障がい（中度）',
+                '知的障がい（重度）',
+                '知的障がい（最重度）',
+                '自閉スペクトラム症（ASD）',
+                '注意欠如・多動症（ADHD）',
+                '学習障がい（LD）',
+                'ダウン症候群',
+                '脳性麻痺',
+                'てんかん',
+                '重症心身障がい',
+                '肢体不自由',
+                '視覚障がい',
+                '聴覚障がい',
+                '内部障がい',
+                '高次脳機能障がい',
+                '精神障がい',
+                '難病',
+                'その他'
+              ]
+            },
+            { name: 'mainDisabilityOther', label: 'その他の障がい・疾病（自由記入）', type: 'textarea', placeholder: '例：レット症候群、プラダー・ウィリー症候群 等', dependsOn: { mainDisability_contains: 'その他' } },
+            { name: 'mainDisabilityNote', label: '備考（診断時期・程度など）', type: 'textarea', placeholder: '例：3歳時に診断、療育手帳B1 等' }
+          ]
+        },
+        {
+          id: 'b-residence',
+          title: '今お住まいの場所',
+          fields: [
+            { name: 'residenceName', label: '住居名', type: 'text', placeholder: '例：レジデンス○○' },
+            { name: 'moveInDate', label: '入居日', type: 'date' },
+            { name: 'zipCode', label: '郵便番号', type: 'text', placeholder: '例：569-0000' },
+            { name: 'address', label: '住所', type: 'text', placeholder: '例：大阪府高槻市…' },
+            { name: 'tel', label: 'TEL', type: 'tel' },
+            { name: 'fax', label: 'FAX', type: 'tel' }
+          ]
+        },
+        {
+          id: 'b-body',
+          title: '身体の情報（測定日：基準日）',
+          help: 'わかる範囲でご記入ください。空欄でも進めます。',
+          fields: [
+            { name: 'measureDate', label: '測定日', type: 'date' },
+            { name: 'height', label: '身長 (cm)', type: 'number' },
+            { name: 'weight', label: '体重 (kg)', type: 'number' },
+            { name: 'bmi', label: 'BMI', type: 'computed', formula: (data) => {
+              const h = parseFloat(data.height), w = parseFloat(data.weight);
+              if (!h || !w) return '';
+              const bmi = w / Math.pow(h/100, 2);
+              return bmi.toFixed(1);
+            } },
+            { name: 'normalTemp', label: '平熱 (℃)', type: 'number', step: '0.1' },
+            { name: 'normalBp', label: '平常時血圧', type: 'text', placeholder: '例：120/80' },
+            { name: 'spo2', label: 'SPO2 (%)', type: 'number' },
+            { name: 'urineCount', label: '1日平均排尿（回）', type: 'number' },
+            { name: 'bowelCount', label: '平均排便', type: 'text', placeholder: '例：1日1回' }
+          ]
+        },
+        {
+          id: 'b-handbook',
+          title: '障がい者手帳',
+          help: 'お持ちの手帳をご記入ください。',
+          fields: [
+            { name: 'ryoiku', label: '療育手帳', type: 'radio', options: ['なし','A','B1','B2'] },
+            { name: 'shintai', label: '身体障害者手帳', type: 'radio', options: ['なし','あり'] },
+            { name: 'shintaiDetail', label: '身体障害者手帳の種・級', type: 'text', placeholder: '例：1種2級', dependsOn: { shintai: 'あり' } },
+            { name: 'shintaiPart', label: '主な障害部位', type: 'text', placeholder: '例：下肢', dependsOn: { shintai: 'あり' } },
+            { name: 'seishin', label: '精神障害者保健福祉手帳', type: 'radio', options: ['なし','1級','2級','3級'] }
+          ]
+        },
+        {
+          id: 'b-insurance',
+          title: '健康保険・医療証',
+          fields: [
+            { name: 'insuranceType', label: '健康保険の種類', type: 'text', placeholder: '例：国民健康保険' },
+            { name: 'insuranceNo', label: '保険証 番号', type: 'text' },
+            { name: 'insuranceMark', label: '保険証 記号', type: 'text' },
+            { name: 'medicalPayerNo', label: '医療証 公費負担者番号', type: 'text' },
+            { name: 'medicalRecipientNo', label: '医療証 受給者番号', type: 'text' },
+            { name: 'insuranceNote', label: '備考（生活保護情報など）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'b-pension',
+          title: '年金',
+          fields: [
+            { name: 'pensionBasic', label: '障害基礎年金', type: 'radio', options: ['なし','1級','2級'] },
+            { name: 'pensionKousei', label: '障害厚生年金', type: 'radio', options: ['なし','1級','2級','3級'] },
+            { name: 'pensionOther', label: 'その他の年金', type: 'text' }
+          ]
+        },
+        {
+          id: 'b-family-contact',
+          title: 'ご家族の連絡先',
+          fields: [
+            { name: 'familyZip', label: '郵便番号', type: 'text' },
+            { name: 'familyAddress', label: '住所', type: 'text' },
+            { name: 'familyTel', label: 'TEL', type: 'tel' },
+            { name: 'familyFax', label: 'FAX', type: 'tel' },
+            { name: 'familyEmergencyTel1', label: '緊急連絡先 TEL ①', type: 'tel' },
+            { name: 'familyEmergencyTel2', label: '緊急連絡先 TEL ②', type: 'tel' }
+          ]
+        },
+        {
+          id: 'b-family',
+          title: 'ご家族構成',
+          help: 'ご家族の方を「＋追加する」ボタンで登録してください。',
+          fields: [
+            { name: 'familyMembers', label: 'ご家族', type: 'list', itemLabel: 'ご家族',
+              itemFields: [
+                { name: 'name', label: '氏名', type: 'text' },
+                { name: 'age', label: '年齢', type: 'number' },
+                { name: 'relation', label: '続柄', type: 'text', placeholder: '例：母' },
+                { name: 'note', label: '備考', type: 'text' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'b-related',
+          title: 'ご家族以外で本人と関わりがある方',
+          help: '親戚、知人、後見人など、本人と関わりのある方をご記入ください。',
+          fields: [
+            { name: 'relatedPeople', label: '関わりがある方', type: 'list', itemLabel: '関わりがある方',
+              itemFields: [
+                { name: 'name', label: '氏名', type: 'text' },
+                { name: 'age', label: '年齢', type: 'number' },
+                { name: 'relation', label: '続柄・関係', type: 'text' },
+                { name: 'note', label: '備考', type: 'text' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'b-support',
+          title: '支援機関情報',
+          help: '日中活動、放課後等デイ、グループホームなど、ご利用中のサービス事業所をご記入ください。',
+          fields: [
+            { name: 'supportOrgs', label: '支援機関', type: 'list', itemLabel: '支援機関',
+              itemFields: [
+                { name: 'serviceType', label: 'サービス形態', type: 'text', placeholder: '例：共同生活援助' },
+                { name: 'orgName', label: '事業所名', type: 'text' },
+                { name: 'orgAddress', label: '事業所住所', type: 'text' },
+                { name: 'orgTel', label: '事業所連絡先', type: 'tel' }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ============================================================
+       2. 医療情報
+       ============================================================ */
+    {
+      id: 'medical',
+      title: '医療情報',
+      icon: '②',
+      description: '通院、服薬、感染症、既往歴など、医療に関わる情報を入力します。',
+      steps: [
+        {
+          id: 'm-current',
+          title: '現在、通院中・治療中の病気',
+          fields: [
+            { name: 'currentTreatments', label: '通院・治療中', type: 'list', itemLabel: '病気',
+              itemFields: [
+                { name: 'name', label: '病名・障がい名', type: 'text' },
+                { name: 'hospital', label: '病院（科）／かかりつけ医', type: 'text' },
+                { name: 'policy', label: '治療方針', type: 'textarea' },
+                { name: 'note', label: '備考（いつから等）', type: 'text' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'm-symptoms',
+          title: '気になる症状',
+          help: '日常で気になる症状があればご記入ください。',
+          fields: [
+            { name: 'concerns', label: '気になる症状', type: 'list', itemLabel: '症状',
+              itemFields: [
+                { name: 'symptom', label: '症状', type: 'text' },
+                { name: 'response', label: '現在の対応', type: 'textarea' },
+                { name: 'note', label: '備考', type: 'text' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'm-medication-style',
+          title: '服薬について',
+          fields: [
+            { name: 'medForm', label: '服薬可能な薬の形（複数選択可）', type: 'checkbox', options: ['錠剤','カプセル','粉末','水液','飲めない'] },
+            { name: 'medMethod', label: '服薬方法（複数選択可）', type: 'checkbox', options: ['自己管理','手渡し','口への介助','水溶き','その他'] },
+            { name: 'medMethodOther', label: 'その他の服薬方法', type: 'text', dependsOn: { medMethod_contains: 'その他' } },
+            { name: 'medAllergy', label: '薬剤アレルギー', type: 'radio', options: ['なし','あり'] },
+            { name: 'medAllergyDetail', label: '薬剤アレルギーの内容', type: 'textarea', dependsOn: { medAllergy: 'あり' } }
+          ]
+        },
+        {
+          id: 'm-meds-oral',
+          title: '現在の飲み薬',
+          help: '朝・昼・夕・眠前などの飲むタイミングと薬名をご記入ください。',
+          fields: [
+            { name: 'oralMeds', label: '飲み薬', type: 'list', itemLabel: '飲み薬',
+              itemFields: [
+                { name: 'name', label: '薬名', type: 'text' },
+                { name: 'morning', label: '朝', type: 'text', placeholder: '例：1錠' },
+                { name: 'noon', label: '昼', type: 'text' },
+                { name: 'evening', label: '夕', type: 'text' },
+                { name: 'beforeSleep', label: '眠前', type: 'text' },
+                { name: 'note', label: '備考', type: 'text' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'm-meds-other',
+          title: '点眼薬・点耳薬・塗り薬など',
+          fields: [
+            { name: 'otherMeds', label: '点眼薬・点耳薬・塗り薬', type: 'list', itemLabel: '薬',
+              itemFields: [
+                { name: 'name', label: '薬名', type: 'text' },
+                { name: 'purpose', label: '目的', type: 'text' },
+                { name: 'frequency', label: '頻度', type: 'text', placeholder: '例：1日2回' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'm-q1-3',
+          title: '問診（1〜3）',
+          fields: [
+            { name: 'q1', label: 'Q1. 薬・注射・食べ物で具合が悪くなったり、じんましんが出たことは？', type: 'radio', options: ['ない','ある'] },
+            { name: 'q1Detail', label: 'Q1 詳細', type: 'text', dependsOn: { q1: 'ある' } },
+            { name: 'q2DrugAllergy', label: 'Q2. 薬剤アレルギー', type: 'text', placeholder: 'なし／あり（薬剤名）' },
+            { name: 'q2FoodAllergy', label: 'Q2. 食べ物アレルギー', type: 'text', placeholder: 'なし／あり（食材名）' },
+            { name: 'q2OtherAllergy', label: 'Q2. その他のアレルギー', type: 'text' },
+            { name: 'q3DentalTreatment', label: 'Q3. 歯を治療したことは？', type: 'radio', options: ['ない','ある（麻酔有）','ある（麻酔無）'] }
+          ]
+        },
+        {
+          id: 'm-q4-5',
+          title: '問診（4・5：抜歯と感染症）',
+          help: '感染症は、罹患（かかった）、予防接種済、予防接種未のいずれかを選んでください。',
+          fields: [
+            { name: 'q4Extraction', label: 'Q4. 歯を抜いたことは？', type: 'radio', options: ['ない','ある（親知らず）','ある（その他）'] },
+            { name: 'inf_bcg', label: 'BCG', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_polio', label: 'ポリオ', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_dpt', label: '三種混合', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_mr', label: '麻しん・風しん混合', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_varicella', label: '水ぼうそう', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_mumps', label: 'おたふく風邪', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_je', label: '日本脳炎', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_measles', label: '麻しん', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_rubella', label: '風しん', type: 'radio', options: ['罹患','接種済','未接種','不明'] },
+            { name: 'inf_kawasaki', label: '川崎病', type: 'radio', options: ['罹患','なし','不明'] },
+            { name: 'inf_febrile', label: 'ひきつけ（熱性けいれん）', type: 'radio', options: ['罹患','なし','不明'] },
+            { name: 'inf_asthma', label: 'ぜんそく', type: 'radio', options: ['罹患','なし','不明'] },
+            { name: 'inf_atopy', label: 'アトピー', type: 'radio', options: ['罹患','なし','不明'] }
+          ]
+        },
+        {
+          id: 'm-q6-9',
+          title: '問診（6〜9：既往歴・手術・輸血・家族病歴）',
+          fields: [
+            { name: 'q6Illness', label: 'Q6. 過去に大きな病気は？', type: 'radio', options: ['ない','ある'] },
+            { name: 'q6Detail', label: 'Q6 病名・時期', type: 'text', dependsOn: { q6Illness: 'ある' } },
+            { name: 'q7Surgery', label: 'Q7. 過去の手術は？', type: 'radio', options: ['ない','ある'] },
+            { name: 'q7Detail', label: 'Q7 病名・時期', type: 'text', dependsOn: { q7Surgery: 'ある' } },
+            { name: 'q8Transfusion', label: 'Q8. 輸血を受けたことは？', type: 'radio', options: ['ない','ある'] },
+            { name: 'q8Detail', label: 'Q8 詳細', type: 'text', dependsOn: { q8Transfusion: 'ある' } },
+            { name: 'q9Family', label: 'Q9. 家族の病歴（複数選択可）', type: 'checkbox',
+              options: ['癌','脳出血','脳梗塞','心臓病','糖尿病','高血圧','高脂血症','肝炎','腎臓病','結核','アレルギー','その他']
+            },
+            { name: 'q9Detail', label: 'Q9 詳細（癌の種類など）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'm-doctors',
+          title: 'かかりつけ医',
+          help: 'かかりつけの医療機関を「＋追加する」で登録してください。',
+          fields: [
+            { name: 'doctors', label: 'かかりつけ医', type: 'list', itemLabel: 'かかりつけ医',
+              itemFields: [
+                { name: 'department', label: '診療科', type: 'text' },
+                { name: 'hospital', label: '病院名', type: 'text' },
+                { name: 'doctorName', label: '主治医', type: 'text' },
+                { name: 'frequency', label: '通院頻度', type: 'text', placeholder: '例：月1回' },
+                { name: 'address', label: '住所', type: 'text' },
+                { name: 'tel', label: '連絡先', type: 'tel' },
+                { name: 'cardNo', label: '診察券番号', type: 'text' },
+                { name: 'symptomNote', label: '受診の主な症状と指示', type: 'textarea' }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ============================================================
+       3. 物語り・意思・性格
+       ============================================================ */
+    {
+      id: 'narrative',
+      title: '物語り・意思・性格',
+      icon: '③',
+      description: 'これまでの歩み、性格、本人の意思を記録します。',
+      steps: [
+        {
+          id: 'n-story',
+          title: 'わたしの物語',
+          help: '年代ごとの出来事や思い出を、わかる範囲で。',
+          fields: [
+            { name: 'storyChild', label: '幼少期（0歳〜6歳）', type: 'textarea', placeholder: '生まれた時のこと、家族構成、印象的な出来事…' },
+            { name: 'storySchool', label: '学齢期（7歳〜12歳）', type: 'textarea', placeholder: '小学校時代、好きだったこと、得意なこと…' },
+            { name: 'storyTeen', label: '中・高期（13歳〜18歳）', type: 'textarea' },
+            { name: 'storyAdult', label: '成人期（19歳〜）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'n-personality',
+          title: 'わたしの性格や特徴',
+          fields: [
+            { name: 'strength', label: 'わたしの長所', type: 'textarea' },
+            { name: 'weakness', label: 'わたしの短所', type: 'textarea' },
+            { name: 'likes', label: 'わたしの好きなこと', type: 'textarea' },
+            { name: 'dislikes', label: 'わたしの苦手なこと', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'n-will-life',
+          title: 'わたしの意思（生活・人生領域）',
+          help: '本人がある事象への思いや意欲を、できる限りご本人の言葉で。',
+          fields: [
+            { name: 'will_clothes', label: '服への意思', type: 'textarea' },
+            { name: 'will_food', label: '食の意思', type: 'textarea' },
+            { name: 'will_home', label: '住まいへの意思（誰とどこで住む？）', type: 'textarea' },
+            { name: 'will_leisure', label: '余暇への意思', type: 'textarea' },
+            { name: 'will_partner', label: 'パートナーに関する意思（結婚等も含む）', type: 'textarea' },
+            { name: 'will_life_other', label: 'その他（生活・人生領域）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'n-will-work',
+          title: 'わたしの意思（仕事・日中活動の領域）',
+          fields: [
+            { name: 'will_workContent', label: '仕事内容の意思', type: 'textarea' },
+            { name: 'will_workTime', label: '時間への意思（活動時間等）', type: 'textarea' },
+            { name: 'will_workPay', label: '報酬への意思', type: 'textarea' },
+            { name: 'will_work_other', label: 'その他（仕事・日中活動）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'n-will-health',
+          title: 'わたしの意思（健康・生命の領域）',
+          fields: [
+            { name: 'will_visit', label: '通院・入院への意思', type: 'textarea' },
+            { name: 'will_medicine', label: '服薬への意思', type: 'textarea' },
+            { name: 'will_vaccine', label: '予防接種への意思', type: 'textarea' },
+            { name: 'will_checkup', label: '健康診断と結果への意思', type: 'textarea' },
+            { name: 'will_lifecare', label: '医療的ケア・延命に対する意思', type: 'textarea' },
+            { name: 'will_health_other', label: 'その他（健康・生命）', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'n-will-other',
+          title: 'その他の意思',
+          fields: [
+            { name: 'will_other', label: 'その他', type: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    /* ============================================================
+       4. 障がい・疾病情報、特性
+       ============================================================ */
+    {
+      id: 'disability',
+      title: '障がい特性・サポート',
+      icon: '④',
+      description: '障がいの情報と、9つの領域における特性を記録します。',
+      steps: [
+        {
+          id: 'd-info',
+          title: '障がい・疾病の情報',
+          fields: [
+            { name: 'diagnosisName', label: '障がい名', type: 'text' },
+            { name: 'suspectedName', label: '診断はついていないが、疑われる障がい・疾病', type: 'text' },
+            { name: 'epilepsy', label: 'てんかんの有無', type: 'radio', options: ['なし','あり'] },
+            { name: 'epilepsyFreq', label: 'てんかん発作の頻度', type: 'text', placeholder: '例：月1回', dependsOn: { epilepsy: 'あり' } },
+            { name: 'epilepsySeizure', label: '発作の様子', type: 'textarea', dependsOn: { epilepsy: 'あり' } },
+            { name: 'epilepsyPre', label: '発作前の行動', type: 'textarea', dependsOn: { epilepsy: 'あり' } },
+            { name: 'epilepsyTrigger', label: '発作を誘発するもの', type: 'textarea', dependsOn: { epilepsy: 'あり' } },
+            { name: 'epilepsyResponse', label: '発作時の対応', type: 'textarea', dependsOn: { epilepsy: 'あり' } }
+          ]
+        },
+        /* === 9つの障がい特性領域 === */
+        {
+          id: 'd-trait-social',
+          title: '障がい特性 — 社会性や想像性',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_social', type: 'traitGroup', traits: [
+              'マイペースに行動する',
+              '場面の空気・雰囲気がわかりにくい',
+              '相手の立場や気持ちがわかりにくい',
+              '人間関係で誤解されやすい',
+              '一般常識が身に付きにくい',
+              '他者への関わりが独特又は、不適切なことがある',
+              '自分で見通しをたてることが苦手である',
+              '集団行動が苦手である',
+              '応用がきかない',
+              '突然のトラブルなどが苦手',
+              '完ぺき主義',
+              '変化があると、調子を崩す',
+              '自分なりのルールがある'
+            ]},
+            { name: 'tr_social_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-comm',
+          title: '障がい特性 — コミュニケーション',
+          fields: [
+            { name: 'comm_express_means', label: '本人から相手に伝えるとき：主な手段（複数選択可）', type: 'checkbox',
+              options: ['言葉(単語)','言葉(二語文)','言葉(三語文以上)','カード','現物','クレーン','指さし','視線','ジェスチャー','トーキングエイド','手話','指文字','点字','筆談','その他'] },
+            { name: 'comm_request', label: '要求のとき', type: 'textarea' },
+            { name: 'comm_refuse', label: '拒否のとき', type: 'textarea' },
+            { name: 'comm_other', label: 'その他', type: 'textarea' },
+            { name: 'comm_receive_means', label: '相手（支援者）から本人に伝えるとき：主な手段（複数選択可）', type: 'checkbox',
+              options: ['言葉(単語)','言葉(二語文)','言葉(三語文以上)','カード','現物','クレーン','指さし','視線','ジェスチャー','トーキングエイド','手話','指文字','点字','筆談','その他'] },
+            { name: 'comm_receive_point', label: '配慮するポイント', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-cog',
+          title: '障がい特性 — 認知・記憶',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_cog', type: 'traitGroup', traits: [
+              '得意なことと苦手なことの差が激しい',
+              '突然、不安になったり、怯える',
+              '道に迷いやすい',
+              '視覚的な情報の方が理解しやすい',
+              '一時的に記憶したことの保持が難しい',
+              '行動の途中で目的を忘れる',
+              '一度記憶したことは忘れない',
+              'フラッシュバックで混乱することがある'
+            ]},
+            { name: 'tr_cog_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-exec',
+          title: '障がい特性 — 実行機能',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_exec', type: 'traitGroup', traits: [
+              'やらないといけない事がなかなか実行できない',
+              '予定より、早く行動しようとする',
+              'じっとしていて、あまり動かない',
+              '優先順位をつけて行動するのが苦手',
+              '自分で計画を立て行動するのが苦手'
+            ]},
+            { name: 'tr_exec_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-motor',
+          title: '障がい特性 — 運動・身体の使い方',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_motor', type: 'traitGroup', traits: [
+              '手先や身体の動かし方がぎこちない',
+              '手先を使う細かな作業が苦手',
+              '道具を適切に使うことができない'
+            ]},
+            { name: 'tr_motor_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-attention',
+          title: '障がい特性 — 注意の向け方',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_att', type: 'traitGroup', traits: [
+              '特定の物や行動にこだわる事がある',
+              'じっとしていることが苦手である',
+              '初めての場所が苦手である',
+              '初めての人が苦手である',
+              '物をよくなくす',
+              '衝動的に行動してしまう',
+              '気が散りやすい',
+              '人目を気にしすぎる',
+              '興味や関心が偏っている',
+              '話し出すと止まらない',
+              '気持ちの切り替えに時間がかかる',
+              '人目を気にしなさすぎる',
+              '他者と注意の向け方を共有できない',
+              '注意を持続することが難しい',
+              '人や場面と活動を結び付けて学ぶ事が多い'
+            ]},
+            { name: 'tr_att_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-sensory',
+          title: '障がい特性 — 感覚',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_sense', type: 'traitGroup', traits: [
+              '特定の味や触感がどうしても受け付けられない',
+              '食べ物が偏っていて、特定のものしか食べない',
+              '大きな音（または声）や特定の音が極端に嫌い',
+              'デパートや混雑したお店などの人混みが苦手である',
+              '太陽の光や蛍光灯の光をまぶしがる',
+              'キラキラしたものが好き',
+              '臭いが気になり、行動に影響が出る',
+              '暑さや、寒さに過敏である',
+              'クルクル回ったり、揺れたりする遊びが好きである',
+              '触られることを極端に嫌がる',
+              '散髪や爪切りが極端に嫌い'
+            ]},
+            { name: 'tr_sense_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'd-trait-emotion',
+          title: '障がい特性 — 感情',
+          help: '当てはまるものは「○」、少し当てはまるものは「△」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'tr_emo', type: 'traitGroup', traits: [
+              'カッとなったり、イライラしたりする',
+              'パニックになることがある',
+              '落ち込みやすい',
+              'テンションがあがりやすい',
+              '感情が落ち着く手段、環境がわからない'
+            ]},
+            { name: 'tr_emo_support', label: 'この項目に対する総合的な支援方法', type: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    /* ============================================================
+       5. 日常生活サポート
+       ============================================================ */
+    {
+      id: 'daily',
+      title: '日常生活のサポート',
+      icon: '⑤',
+      description: '生活リズム、食事、トイレ、外出、仕事など、毎日の支援情報を記録します。',
+      steps: [
+        {
+          id: 'l-rhythm',
+          title: '1日の生活リズム',
+          help: '平日と休日の、おおまかな1日の流れをご記入ください。',
+          fields: [
+            { name: 'rhythmWeekday', label: '平日の生活リズム', type: 'textarea', placeholder: '例：6:00 起床／7:00 朝食／…' },
+            { name: 'rhythmHoliday', label: '休日の生活リズム', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-hobby',
+          title: '遊び・趣味・好きなこと',
+          fields: [
+            { name: 'hobbyIndoor', label: '室内で好んですること', type: 'textarea' },
+            { name: 'hobbyOutdoor', label: '野外で好んですること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-comm',
+          title: '日常のコミュニケーション',
+          fields: [
+            { name: 'dailyComm_express_means', label: '本人から相手に伝えるとき：主な手段（複数選択可）', type: 'checkbox',
+              options: ['言葉(単語)','言葉(二語文)','言葉(三語文以上)','カード','現物','クレーン','指さし','視線','ジェスチャー','トーキングエイド','手話','指文字','点字','筆談','その他'] },
+            { name: 'dailyComm_request', label: '要求のとき', type: 'textarea' },
+            { name: 'dailyComm_refuse', label: '拒否のとき', type: 'textarea' },
+            { name: 'dailyComm_other', label: 'その他', type: 'textarea' },
+            { name: 'dailyComm_receive_means', label: '相手（支援者）から本人に伝えるとき：主な手段（複数選択可）', type: 'checkbox',
+              options: ['言葉(単語)','言葉(二語文)','言葉(三語文以上)','カード','現物','クレーン','指さし','視線','ジェスチャー','トーキングエイド','手話','指文字','点字','筆談','その他'] },
+            { name: 'dailyComm_receive_point', label: '配慮するポイント', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-toilet',
+          title: 'トイレのスキル',
+          help: 'できるものは「○」、少しできるものは「△」、できないものは「×」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'sk_toilet', type: 'skillGroup', skills: [
+              '尿意や便意が的確にわかる',
+              '尿意や便意を的確に人に伝える',
+              'トイレの順番待ちをする',
+              '男女のトイレの区別がつく',
+              '大便器、小便器を使い分ける',
+              '便器は洋式・和式・両方を使う',
+              '衣服を汚さず、用をたす',
+              '便器の中に用をたす',
+              'ウオシュレットを使用する',
+              'おしりを自分で拭く',
+              'トイレットペーパーを的確に使う',
+              '手洗いをする',
+              '生理の処理を1人でする',
+              'トイレ掃除ができる'
+            ]},
+            { name: 'sk_toilet_note', label: 'その他、配慮していること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-meal',
+          title: '食事のスキル',
+          help: 'できるものは「○」、少しできるものは「△」、できないものは「×」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'sk_meal', type: 'skillGroup', skills: [
+              '食事前に手洗いをする',
+              '介助なしで食事をする',
+              'お箸を使って食べる',
+              'スプーン、フォークを使って食べる',
+              '福祉用具を使ってごはんを食べる',
+              '刻み食や流動食が必要',
+              '自分の分と、他の人の分の区別がつく',
+              '食べる量、飲む量を調節する',
+              '皮やフタ、骨を適切に処理する',
+              'ストローを使う'
+            ]},
+            { name: 'meal_likes', label: 'すきなもの', type: 'textarea' },
+            { name: 'meal_dislikes', label: 'きらいなもの', type: 'textarea' },
+            { name: 'meal_allergy', label: '食べてはいけないもの（アレルギーなど）', type: 'textarea' },
+            { name: 'sk_meal_note', label: 'その他、配慮すること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-morning',
+          title: '起床・就寝・洗面・歯磨き',
+          fields: [
+            { name: 'wakeUpCare', label: '起床（配慮していること）', type: 'textarea' },
+            { name: 'sleepCare', label: '就寝（配慮していること）', type: 'textarea' },
+            { name: 'sk_face', type: 'skillGroup', label: '洗面のスキル', skills: [
+              '手を洗う','顔を洗う','うがいをする','ひげをそる','髪をととのえる','化粧をする'
+            ]},
+            { name: 'sk_tooth', type: 'skillGroup', label: '歯磨きのスキル', skills: [
+              '歯磨き粉の量を調節する','自分で磨く','ハミガキ後のうがいをする'
+            ]},
+            { name: 'sk_morning_note', label: 'その他、配慮すること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-bath',
+          title: '着替え・入浴',
+          help: 'できるものは「○」、少しできるものは「△」、できないものは「×」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'sk_change', type: 'skillGroup', label: '着替えのスキル', skills: [
+              '脱いだ服を適切に処理する',
+              '服の表裏を間違えずに着る',
+              '服を季節に合わせて着る',
+              'ボタン、ホックを止める',
+              'ベルトをつける',
+              '靴を履く（紐靴／紐靴以外）',
+              '靴下を履く'
+            ]},
+            { name: 'sk_bath', type: 'skillGroup', label: '入浴のスキル', skills: [
+              '脱いだ服を適切に処理する',
+              '1人でシャンプーする',
+              '1人で身体を洗う',
+              '適切な時間、浴槽につかる',
+              'ひげをそる',
+              '身体を拭く',
+              'ドライヤーをする'
+            ]},
+            { name: 'sk_bath_note', label: 'その他、配慮すること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-housework',
+          title: '家事スキル',
+          help: 'できるものは「○」、少しできるものは「△」、できないものは「×」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'sk_housework', type: 'skillGroup', skills: [
+              '食器に盛り付ける',
+              '食器を洗う',
+              '食器を片づける',
+              '机を拭く',
+              'モップや雑巾かけをする',
+              '掃除機やクイックルワイパーをかける',
+              '窓を拭く',
+              '風呂を洗う',
+              '風呂のお湯を溜める',
+              '洗濯機を使う',
+              '洗濯物を干し、乾燥機にかける',
+              '洗濯物をたたむ',
+              '洗濯物を片づける',
+              'シーツ交換ができる',
+              '日用品等の買い物ができる'
+            ]},
+            { name: 'sk_housework_note', label: 'その他、配慮していること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-outing',
+          title: '外出・移動',
+          help: 'できるものは「○」、少しできるものは「△」、できないものは「×」、不明なものは「？」を選んでください。',
+          fields: [
+            { name: 'sk_outing', type: 'skillGroup', skills: [
+              '1人で外出する（計画等も含む）',
+              '支援者と外出する',
+              '金銭の受け渡しを1人でする',
+              '自動販売機を利用する',
+              '外食をする',
+              '買い物をする',
+              'エレベーター・エスカレーターを利用する',
+              '階段の昇り降りをする',
+              '車いすを使う（室内・室外・両方）',
+              '杖を使う（室内・室外・両方）',
+              '手すりを使う（室内・室外・両方）',
+              '義肢・装具を使用する',
+              '補助犬を使用する'
+            ]},
+            { name: 'outingMeans', label: '主な交通手段（複数選択可）', type: 'checkbox',
+              options: ['徒歩','車','バイク','電車','バス','タクシー','その他'] },
+            { name: 'sk_outing_note', label: 'その他、配慮していること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-hospital',
+          title: '通院時のサポート',
+          fields: [
+            { name: 'hospitalMeans', label: '通院方法（複数選択可）', type: 'checkbox',
+              options: ['徒歩','車','タクシー','バス','電車','その他'] },
+            { name: 'hospitalAttendant', label: '必要な付き添い者', type: 'radio', options: ['自立','1名','2名','3名以上'] },
+            { name: 'hospitalNote', label: '通院時の備考', type: 'textarea' },
+            { name: 'hospitalReception', label: '受付での様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalWaitingRoom', label: '待合室での様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalExam', label: '診察中の様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalInjection', label: '注射時の様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalProcedure', label: '処置・検査中の様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalCheckout', label: '会計・予約時の様子と必要なサポート', type: 'textarea' },
+            { name: 'hospitalOther', label: 'その他、配慮すること', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-panic',
+          title: 'かんしゃく・パニック時の対応',
+          fields: [
+            { name: 'panicSign', label: '表現・行動（強さ、どのくらいの時間続くのか）', type: 'textarea' },
+            { name: 'panicCause', label: '原因として考えられること（きっかけ）', type: 'textarea' },
+            { name: 'panicResponse', label: '対応方法', type: 'textarea' },
+            { name: 'panicPrevent', label: '予防の方法', type: 'textarea' },
+            { name: 'panicSelfAppeal', label: '【本人からの訴え】', type: 'textarea' },
+            { name: 'panicSupportTalk', label: '【本人への伝え方】', type: 'textarea' }
+          ]
+        },
+        {
+          id: 'l-work',
+          title: 'お仕事・作業',
+          fields: [
+            { name: 'workGood', label: '得意な作業', type: 'textarea' },
+            { name: 'workBad', label: '苦手な作業', type: 'textarea' },
+            { name: 'workBreak', label: '休憩の方法', type: 'textarea' },
+            { name: 'workItems', label: '作業項目', type: 'textarea' },
+            { name: 'workSeriousness', label: '真面目度', type: 'radio', options: ['高い','ふつう','低い'] },
+            { name: 'workQuality', label: '作業の質', type: 'radio', options: ['高い','ふつう','低い'] },
+            { name: 'workSpeed', label: '作業のスピード', type: 'radio', options: ['早い','ふつう','遅い'] },
+            { name: 'workFocus', label: '作業の集中力', type: 'radio', options: ['高い','ふつう','低い'] },
+            { name: 'workStamina', label: '作業の体力', type: 'radio', options: ['高い','ふつう','低い'] },
+            { name: 'workNote', label: '備考', type: 'textarea' }
+          ]
+        }
+      ]
+    },
+
+    /* ============================================================
+       6. Q&A
+       ============================================================ */
+    {
+      id: 'qa',
+      title: 'Q&A 〜こんな時どうすれば〜',
+      icon: '⑥',
+      description: 'よくあるシーンと、その時の対応方法・理由を記録します。',
+      steps: [
+        {
+          id: 'q-list',
+          title: 'こんな時どうすれば',
+          help: '「こんな場面で困った」「こうすると落ち着く」など、エピソードと対応をご記入ください。',
+          fields: [
+            { name: 'qaList', label: 'Q&A', type: 'list', itemLabel: 'できごと',
+              itemFields: [
+                { name: 'situation', label: 'できごと', type: 'textarea' },
+                { name: 'response', label: '対応方法と理由', type: 'textarea' }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+
+<!-- スクリプト：アプリ本体 -->
+<script>
+/* =========================================================
+   アプリ本体
+   ========================================================= */
+const STORAGE_KEY = 'leanonme_supportbook_v1';
+const SETTINGS_KEY = 'leanonme_supportbook_settings_v1';
+
+const App = {
+  data: {},
+  settings: {},
+  // 現在地: { view: 'start'|'toc'|'step'|'settings'|'finish', sectionIdx: 0, stepIdx: 0 }
+  cursor: { view: 'start', sectionIdx: 0, stepIdx: 0 },
+
+  init() {
+    this.load();
+    this.render();
+    // 自動保存（1秒間隔のデバウンス）
+    this.saveDebounced = this.debounce(() => this.save(), 800);
+  },
+
+  /* ---- 永続化 ---- */
+  load() {
+    try { this.data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch (e) { this.data = {}; }
+    try { this.settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }
+    catch (e) { this.settings = {}; }
+  },
+  save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+    this.showSaved();
+  },
+  saveSettings() {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings));
+  },
+  showSaved() {
+    const el = document.getElementById('saveStatus');
+    if (!el) return;
+    el.textContent = '保存しました';
+    clearTimeout(this._saveTimeout);
+    this._saveTimeout = setTimeout(() => { el.textContent = '自動保存しています'; }, 1600);
+  },
+  debounce(fn, wait) {
+    let t;
+    return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), wait); };
+  },
+
+  /* ---- データアクセス ---- */
+  get(name) { return this.data[name]; },
+  set(name, value) {
+    this.data[name] = value;
+    this.saveDebounced();
+    this.updateProgress();
+  },
+  reset() {
+    if (!confirm('入力したすべての情報を消去します。よろしいですか？')) return;
+    this.data = {};
+    localStorage.removeItem(STORAGE_KEY);
+    this.cursor = { view: 'start', sectionIdx: 0, stepIdx: 0 };
+    this.render();
+  },
+
+  /* ---- 進捗 ---- */
+  totalSteps() {
+    return SCHEMA.sections.reduce((s, sec) => s + sec.steps.length, 0);
+  },
+  filledSteps() {
+    let count = 0;
+    for (const sec of SCHEMA.sections) {
+      for (const step of sec.steps) {
+        if (this.stepHasData(step)) count++;
+      }
+    }
+    return count;
+  },
+  stepHasData(step) {
+    for (const f of step.fields) {
+      if (f.type === 'computed') continue;
+      const v = this.data[f.name];
+      if (f.type === 'list') {
+        if (Array.isArray(v) && v.length > 0 && v.some(x => Object.values(x).some(val => val !== '' && val !== null && val !== undefined))) return true;
+      } else if (f.type === 'traitGroup' || f.type === 'skillGroup') {
+        if (v && Object.values(v).some(val => val)) return true;
+      } else if (f.type === 'checkbox') {
+        if (Array.isArray(v) && v.length > 0) return true;
+      } else {
+        if (v !== '' && v !== null && v !== undefined) return true;
+      }
+    }
+    return false;
+  },
+  sectionFilledSteps(sec) {
+    return sec.steps.filter(s => this.stepHasData(s)).length;
+  },
+  updateProgress() {
+    const total = this.totalSteps();
+    const filled = this.filledSteps();
+    const pct = total === 0 ? 0 : Math.round((filled / total) * 100);
+    const fill = document.getElementById('progressFill');
+    const txt = document.getElementById('progressText');
+    if (fill) fill.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '%';
+  },
+
+  /* ---- ナビ ---- */
+  goStart() { this.cursor = { view: 'start', sectionIdx: 0, stepIdx: 0 }; this.render(); },
+  goToc() { this.cursor = { view: 'toc', sectionIdx: 0, stepIdx: 0 }; this.render(); },
+  goSection(idx) {
+    this.cursor = { view: 'step', sectionIdx: idx, stepIdx: 0 };
+    this.render();
+  },
+  goStep(secIdx, stepIdx) {
+    this.cursor = { view: 'step', sectionIdx: secIdx, stepIdx: stepIdx };
+    this.render();
+  },
+  next() {
+    const sec = SCHEMA.sections[this.cursor.sectionIdx];
+    if (this.cursor.stepIdx < sec.steps.length - 1) {
+      this.cursor.stepIdx++;
+    } else if (this.cursor.sectionIdx < SCHEMA.sections.length - 1) {
+      this.cursor.sectionIdx++;
+      this.cursor.stepIdx = 0;
+    } else {
+      this.cursor.view = 'finish';
+    }
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+  prev() {
+    if (this.cursor.stepIdx > 0) {
+      this.cursor.stepIdx--;
+    } else if (this.cursor.sectionIdx > 0) {
+      this.cursor.sectionIdx--;
+      this.cursor.stepIdx = SCHEMA.sections[this.cursor.sectionIdx].steps.length - 1;
+    } else {
+      this.cursor.view = 'start';
+    }
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+  openSettings() {
+    this.cursor.view = 'settings';
+    this.render();
+  },
+
+  /* ---- 依存条件 ---- */
+  checkDependsOn(deps) {
+    if (!deps) return true;
+    for (const [key, expected] of Object.entries(deps)) {
+      if (key.endsWith('_contains')) {
+        const realKey = key.replace(/_contains$/, '');
+        const v = this.data[realKey];
+        if (!Array.isArray(v) || !v.includes(expected)) return false;
+      } else {
+        if (this.data[key] !== expected) return false;
+      }
+    }
+    return true;
+  },
+
+  /* ---- レンダリング ---- */
+  render() {
+    const main = document.getElementById('main');
+    main.innerHTML = '';
+    if (this.cursor.view === 'start') this.renderStart(main);
+    else if (this.cursor.view === 'toc') this.renderToc(main);
+    else if (this.cursor.view === 'step') this.renderStep(main);
+    else if (this.cursor.view === 'settings') this.renderSettings(main);
+    else if (this.cursor.view === 'finish') this.renderFinish(main);
+    this.updateProgress();
+  },
+
+  renderStart(root) {
+    const filled = this.filledSteps(), total = this.totalSteps();
+    const hasData = filled > 0;
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="start-hero">
+        <h2>サポートブック</h2>
+        <p>知的障がいのある方の<br>アセスメント情報のバイブル</p>
+      </div>
+      <div class="info-card">
+        このアプリは、医療・支援に関わる方が、本人の情報を一冊にまとめるためのものです。<br>
+        入力途中で閉じても、自動で保存されます。いつでも続きから入力できます。
+      </div>
+      ${hasData ? `<div class="info-card" style="background:#e7f0e9;border-left-color:var(--green);">
+        入力済み：<strong>${filled} / ${total}</strong> 項目（${Math.round(filled/total*100)}%）
+      </div>` : ''}
+      <div class="toc-list">
+        ${SCHEMA.sections.map((sec, i) => `
+          <button class="toc-item ${this.sectionFilledSteps(sec) === sec.steps.length ? 'complete' : ''}" onclick="App.goSection(${i})">
+            <span class="toc-num">${i + 1}</span>
+            <span class="toc-name">${sec.title}</span>
+            <span class="toc-status">${this.sectionFilledSteps(sec)} / ${sec.steps.length}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="nav-buttons">
+        ${hasData ? `<button class="btn btn-primary" onclick="App.continueFromLast()">続きから入力する</button>` : `<button class="btn btn-primary" onclick="App.goSection(0)">入力をはじめる</button>`}
+        ${hasData ? `<button class="btn btn-accent" onclick="App.cursor.view='finish';App.render()">PDF出力・送信へ</button>` : ''}
+      </div>
+    `;
+    root.appendChild(card);
+  },
+
+  continueFromLast() {
+    // 最初の未入力ステップにジャンプ
+    for (let i = 0; i < SCHEMA.sections.length; i++) {
+      for (let j = 0; j < SCHEMA.sections[i].steps.length; j++) {
+        if (!this.stepHasData(SCHEMA.sections[i].steps[j])) {
+          this.cursor = { view: 'step', sectionIdx: i, stepIdx: j };
+          this.render();
+          return;
+        }
+      }
+    }
+    // すべて埋まっていれば完了画面
+    this.cursor.view = 'finish';
+    this.render();
+  },
+
+  renderToc(root) {
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="step-eyebrow">目次</div>
+      <div class="step-title">入力する項目を選んでください</div>
+      ${SCHEMA.sections.map((sec, i) => `
+        <div style="margin-bottom: 20px;">
+          <div style="display:flex;align-items:center;gap:10px;margin:18px 0 10px;">
+            <span class="toc-num" style="width:32px;height:32px;font-size:14px;">${i + 1}</span>
+            <h3 style="font-size:18px;">${sec.title}</h3>
+            <span style="margin-left:auto;font-size:13px;color:var(--ink-soft);">${this.sectionFilledSteps(sec)} / ${sec.steps.length} 入力</span>
+          </div>
+          <div class="toc-list">
+            ${sec.steps.map((step, j) => `
+              <button class="toc-item" style="padding:10px 16px;" onclick="App.goStep(${i},${j})">
+                <span style="font-size:13px;color:var(--ink-soft);min-width:60px;">${i+1}-${j+1}</span>
+                <span class="toc-name" style="font-size:14px;font-weight:500;">${step.title}</span>
+                ${this.stepHasData(step) ? `<span class="toc-status" style="color:var(--green);">✓ 入力済</span>` : `<span class="toc-status">未入力</span>`}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('')}
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" onclick="App.goStart()">トップに戻る</button>
+      </div>
+    `;
+    root.appendChild(card);
+  },
+
+  renderStep(root) {
+    const sec = SCHEMA.sections[this.cursor.sectionIdx];
+    const step = sec.steps[this.cursor.stepIdx];
+    const isLastStep = this.cursor.sectionIdx === SCHEMA.sections.length - 1 && this.cursor.stepIdx === sec.steps.length - 1;
+
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    let html = `
+      <div class="step-eyebrow">${sec.icon} ${sec.title} ・ ${this.cursor.stepIdx + 1}/${sec.steps.length}</div>
+      <h2 class="step-title">${step.title}</h2>
+      ${step.help ? `<div class="step-help">${step.help}</div>` : ''}
+    `;
+    for (const field of step.fields) {
+      if (!this.checkDependsOn(field.dependsOn)) continue;
+      html += this.renderField(field);
+    }
+    html += `
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" onclick="App.prev()">戻る</button>
+        <button class="btn btn-secondary" onclick="App.goToc()">目次</button>
+        <button class="btn btn-primary" onclick="App.next()">${isLastStep ? '入力を終える' : '次へ進む'}</button>
+      </div>
+    `;
+    card.innerHTML = html;
+    root.appendChild(card);
+    this.bindFields(card);
+  },
+
+  renderField(f) {
+    const labelHtml = f.label ? `<label class="field-label">${f.label}${f.required ? '<span class="req">必須</span>' : ''}</label>` : '';
+    const hintHtml = f.hint ? `<div class="field-hint">${f.hint}</div>` : '';
+    const v = this.data[f.name];
+
+    if (f.type === 'text' || f.type === 'tel' || f.type === 'email') {
+      return `<div class="field">${labelHtml}${hintHtml}<input type="${f.type}" data-name="${f.name}" value="${this.esc(v || '')}" placeholder="${this.esc(f.placeholder || '')}"></div>`;
+    }
+    if (f.type === 'date') {
+      return `<div class="field">${labelHtml}${hintHtml}<input type="date" data-name="${f.name}" value="${this.esc(v || '')}"></div>`;
+    }
+    if (f.type === 'number') {
+      return `<div class="field">${labelHtml}${hintHtml}<input type="number" inputmode="decimal" step="${f.step || 'any'}" data-name="${f.name}" value="${this.esc(v || '')}" placeholder="${this.esc(f.placeholder || '')}"></div>`;
+    }
+    if (f.type === 'textarea') {
+      return `<div class="field">${labelHtml}${hintHtml}<textarea data-name="${f.name}" placeholder="${this.esc(f.placeholder || '')}">${this.esc(v || '')}</textarea></div>`;
+    }
+    if (f.type === 'computed') {
+      const computed = f.formula ? f.formula(this.data) : '';
+      return `<div class="field">${labelHtml}<div class="computed" data-computed="${f.name}">${computed || '—'}</div></div>`;
+    }
+    if (f.type === 'radio') {
+      return `<div class="field">${labelHtml}${hintHtml}
+        <div class="choice-group">
+          ${f.options.map(opt => `
+            <label class="choice ${v === opt ? 'selected' : ''}" data-radio="${f.name}" data-value="${this.esc(opt)}">
+              <input type="radio" name="${f.name}" value="${this.esc(opt)}" ${v === opt ? 'checked' : ''}>
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+    if (f.type === 'checkbox') {
+      const arr = Array.isArray(v) ? v : [];
+      return `<div class="field">${labelHtml}${hintHtml}
+        <div class="choice-group compact">
+          ${f.options.map(opt => `
+            <label class="choice ${arr.includes(opt) ? 'selected' : ''}" data-checkbox="${f.name}" data-value="${this.esc(opt)}">
+              <input type="checkbox" value="${this.esc(opt)}" ${arr.includes(opt) ? 'checked' : ''}>
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>`;
+    }
+    if (f.type === 'traitGroup') {
+      const stored = v || {};
+      return `<div class="field">${f.label ? `<label class="field-label">${f.label}</label>` : ''}
+        <div class="skill-list">
+          ${f.traits.map((trait, i) => {
+            const key = String(i);
+            const val = stored[key] || '';
+            return `<div class="skill-row">
+              <div class="skill-name">${trait}</div>
+              <div class="skill-buttons" data-trait-group="${f.name}" data-trait-key="${key}">
+                <button class="skill-btn maru ${val==='○'?'active':''}" data-val="○" type="button">○</button>
+                <button class="skill-btn sankaku ${val==='△'?'active':''}" data-val="△" type="button">△</button>
+                <button class="skill-btn hatena ${val==='？'?'active':''}" data-val="？" type="button">？</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+    if (f.type === 'skillGroup') {
+      const stored = v || {};
+      const skills = f.skills;
+      return `<div class="field">${f.label ? `<label class="field-label">${f.label}</label>` : ''}
+        <div class="skill-list">
+          ${skills.map((skill, i) => {
+            const key = String(i);
+            const val = stored[key] || '';
+            return `<div class="skill-row">
+              <div class="skill-name">${skill}</div>
+              <div class="skill-buttons" data-skill-group="${f.name}" data-skill-key="${key}">
+                <button class="skill-btn maru ${val==='○'?'active':''}" data-val="○" type="button">○</button>
+                <button class="skill-btn sankaku ${val==='△'?'active':''}" data-val="△" type="button">△</button>
+                <button class="skill-btn batsu ${val==='×'?'active':''}" data-val="×" type="button">×</button>
+                <button class="skill-btn hatena ${val==='？'?'active':''}" data-val="？" type="button">？</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    }
+    if (f.type === 'list') {
+      const items = Array.isArray(v) ? v : [];
+      return `<div class="field">${labelHtml}${hintHtml}
+        <div class="list-items" data-list="${f.name}">
+          ${items.map((item, i) => `
+            <div class="list-item">
+              <button class="remove-btn" data-list-remove="${f.name}" data-index="${i}">削除</button>
+              ${f.itemFields.map(itf => {
+                const val = item[itf.name] || '';
+                if (itf.type === 'textarea') {
+                  return `<div class="field" style="margin-bottom:10px;"><label class="field-label" style="font-size:14px;">${itf.label}</label><textarea data-list-item="${f.name}" data-index="${i}" data-key="${itf.name}" placeholder="${this.esc(itf.placeholder || '')}">${this.esc(val)}</textarea></div>`;
+                }
+                return `<div class="field" style="margin-bottom:10px;"><label class="field-label" style="font-size:14px;">${itf.label}</label><input type="${itf.type || 'text'}" data-list-item="${f.name}" data-index="${i}" data-key="${itf.name}" value="${this.esc(val)}" placeholder="${this.esc(itf.placeholder || '')}"></div>`;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+        <button class="add-btn" data-list-add="${f.name}">＋ ${f.itemLabel || '項目'}を追加する</button>
+      </div>`;
+    }
+    return '';
+  },
+
+  esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+
+  bindFields(root) {
+    // text / number / date / textarea
+    root.querySelectorAll('input[data-name], textarea[data-name]').forEach(el => {
+      el.addEventListener('input', e => {
+        this.set(el.dataset.name, el.value);
+        this.refreshComputed(root);
+      });
+    });
+    // radio
+    root.querySelectorAll('[data-radio]').forEach(el => {
+      el.addEventListener('click', e => {
+        const name = el.dataset.radio;
+        const val = el.dataset.value;
+        // 同じ値を再クリックでクリア
+        if (this.data[name] === val) {
+          this.set(name, '');
+        } else {
+          this.set(name, val);
+        }
+        // 依存項目の表示・非表示があるためフィールド領域だけ再描画
+        this.render();
+      });
+    });
+    // checkbox
+    root.querySelectorAll('[data-checkbox]').forEach(el => {
+      el.addEventListener('click', e => {
+        const name = el.dataset.checkbox;
+        const val = el.dataset.value;
+        const arr = Array.isArray(this.data[name]) ? this.data[name].slice() : [];
+        const idx = arr.indexOf(val);
+        if (idx >= 0) arr.splice(idx, 1); else arr.push(val);
+        this.set(name, arr);
+        this.render();
+      });
+    });
+    // trait group
+    root.querySelectorAll('[data-trait-group] .skill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.parentElement;
+        const name = group.dataset.traitGroup;
+        const key = group.dataset.traitKey;
+        const val = btn.dataset.val;
+        const obj = Object.assign({}, this.data[name] || {});
+        if (obj[key] === val) delete obj[key]; else obj[key] = val;
+        this.set(name, obj);
+        // ボタン状態更新
+        group.querySelectorAll('.skill-btn').forEach(b => b.classList.remove('active'));
+        if (obj[key]) btn.classList.add('active');
+      });
+    });
+    // skill group
+    root.querySelectorAll('[data-skill-group] .skill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.parentElement;
+        const name = group.dataset.skillGroup;
+        const key = group.dataset.skillKey;
+        const val = btn.dataset.val;
+        const obj = Object.assign({}, this.data[name] || {});
+        if (obj[key] === val) delete obj[key]; else obj[key] = val;
+        this.set(name, obj);
+        group.querySelectorAll('.skill-btn').forEach(b => b.classList.remove('active'));
+        if (obj[key]) btn.classList.add('active');
+      });
+    });
+    // list add
+    root.querySelectorAll('[data-list-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.listAdd;
+        const arr = Array.isArray(this.data[name]) ? this.data[name].slice() : [];
+        arr.push({});
+        this.set(name, arr);
+        this.render();
+      });
+    });
+    // list remove
+    root.querySelectorAll('[data-list-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!confirm('この項目を削除しますか？')) return;
+        const name = btn.dataset.listRemove;
+        const idx = parseInt(btn.dataset.index, 10);
+        const arr = (this.data[name] || []).slice();
+        arr.splice(idx, 1);
+        this.set(name, arr);
+        this.render();
+      });
+    });
+    // list item inputs
+    root.querySelectorAll('[data-list-item]').forEach(el => {
+      el.addEventListener('input', () => {
+        const name = el.dataset.listItem;
+        const idx = parseInt(el.dataset.index, 10);
+        const key = el.dataset.key;
+        const arr = (this.data[name] || []).slice();
+        arr[idx] = Object.assign({}, arr[idx] || {}, { [key]: el.value });
+        this.set(name, arr);
+      });
+    });
+  },
+
+  refreshComputed(root) {
+    root.querySelectorAll('[data-computed]').forEach(el => {
+      const name = el.dataset.computed;
+      // フィールド情報をスキーマから探す
+      for (const sec of SCHEMA.sections) {
+        for (const step of sec.steps) {
+          for (const f of step.fields) {
+            if (f.name === name && f.type === 'computed') {
+              el.textContent = f.formula(this.data) || '—';
+              return;
+            }
+          }
+        }
+      }
+    });
+  },
+
+  /* ---- 設定画面 ---- */
+  renderSettings(root) {
+    const wh = this.settings.webhookUrl || '';
+    const ownerName = this.settings.ownerName || '';
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="step-eyebrow">設定</div>
+      <h2 class="step-title">設定</h2>
+
+      <div class="settings-panel">
+        <h3>記入者情報</h3>
+        <div class="field">
+          <label class="field-label">記入者のお名前</label>
+          <input type="text" id="ownerName" value="${this.esc(ownerName)}" placeholder="例：山田 花子（支援員）">
+        </div>
+      </div>
+
+      <div class="settings-panel">
+        <h3>Lean on Me へのデータ送信先</h3>
+        <p class="field-hint">Lean on Me から提供される Google Apps Script の Webhook URL を貼り付けてください。「Lean on Me に送信」ボタンを押した際、ここに入力したデータが送信されます。</p>
+        <div class="field">
+          <label class="field-label">Webhook URL</label>
+          <input type="text" id="webhookUrl" value="${this.esc(wh)}" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+      </div>
+
+      <div class="settings-panel">
+        <h3>データの管理</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" onclick="App.exportJson()">入力データを書き出す（JSON）</button>
+          <label class="btn btn-secondary" style="display:inline-block;">
+            入力データを読み込む
+            <input type="file" id="importFile" accept=".json" style="display:none;">
+          </label>
+          <button class="btn btn-ghost" onclick="App.reset()" style="color:var(--red);border-color:var(--red);">入力をすべて消去</button>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-primary" onclick="App.saveSettingsAndBack()">保存して戻る</button>
+      </div>
+    `;
+    root.appendChild(card);
+    document.getElementById('importFile').addEventListener('change', e => this.importJson(e));
+  },
+
+  saveSettingsAndBack() {
+    this.settings.webhookUrl = document.getElementById('webhookUrl').value.trim();
+    this.settings.ownerName = document.getElementById('ownerName').value.trim();
+    this.saveSettings();
+    alert('設定を保存しました');
+    this.goStart();
+  },
+
+  exportJson() {
+    const blob = new Blob([JSON.stringify({ data: this.data, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const name = this.data.fullName || 'サポートブック';
+    a.download = `${name}_サポートブック_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+  },
+  importJson(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const obj = JSON.parse(ev.target.result);
+        if (!obj.data) throw new Error('形式が違います');
+        if (!confirm('既存の入力を上書きします。よろしいですか？')) return;
+        this.data = obj.data;
+        this.save();
+        alert('データを読み込みました');
+        this.goStart();
+      } catch (err) {
+        alert('読み込みに失敗しました：' + err.message);
+      }
+    };
+    reader.readAsText(file);
+  },
+
+  /* ---- 完了・PDF・送信 ---- */
+  renderFinish(root) {
+    const filled = this.filledSteps(), total = this.totalSteps();
+    const card = document.createElement('div');
+    card.className = 'step-card';
+    card.innerHTML = `
+      <div class="step-eyebrow">完了</div>
+      <h2 class="step-title">サポートブックの入力おつかれさまでした</h2>
+      <div class="info-card">
+        入力済み：<strong>${filled} / ${total}</strong> 項目（${Math.round(filled/total*100)}%）<br>
+        未入力の項目があっても、いつでも追記できます。
+      </div>
+
+      <div class="settings-panel">
+        <h3>📄 PDF で出力する</h3>
+        <p class="field-hint">サポートブックを冊子の形式で印刷します。「印刷」のダイアログで「PDFに保存」を選ぶとPDFファイルになります。</p>
+        <button class="btn btn-primary" onclick="App.printPdf()" style="width:100%;">PDFで出力する</button>
+      </div>
+
+      <div class="settings-panel">
+        <h3>📤 Lean on Me に送信する</h3>
+        <p class="field-hint">${this.settings.webhookUrl ? 'Lean on Me のサーバーに直接送信します。' : '送信先 Webhook URL が未設定です。「設定」画面で URL を入力してください。'}</p>
+        <button class="btn btn-accent" onclick="App.submitToLeanOnMe()" style="width:100%;" ${!this.settings.webhookUrl ? 'disabled' : ''}>Lean on Me に送信する</button>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" onclick="App.goStart()">トップに戻る</button>
+        <button class="btn btn-secondary" onclick="App.goToc()">未入力の項目を確認</button>
+      </div>
+    `;
+    root.appendChild(card);
+  },
+
+  printPdf() {
+    this.buildPrintArea();
+    window.print();
+  },
+
+  async submitToLeanOnMe() {
+    if (!this.settings.webhookUrl) { alert('Webhook URL を設定してください'); return; }
+    if (!confirm('入力データを Lean on Me に送信します。よろしいですか？')) return;
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      ownerName: this.settings.ownerName || '',
+      fullName: this.data.fullName || '',
+      data: this.data
+    };
+    try {
+      await fetch(this.settings.webhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      alert('送信しました。\nLean on Me 側のスプレッドシートをご確認ください。');
+    } catch (err) {
+      alert('送信に失敗しました：' + err.message);
+    }
+  },
+
+  buildPrintArea() {
+    const area = document.getElementById('printArea');
+    const fmt = (v) => {
+      if (v === null || v === undefined || v === '') return '—';
+      if (Array.isArray(v)) return v.join('、');
+      return this.esc(v);
+    };
+    const lookupField = (name) => {
+      for (const sec of SCHEMA.sections) for (const step of sec.steps) for (const f of step.fields) {
+        if (f.name === name) return f;
+      }
+      return null;
+    };
+    const renderValue = (field) => {
+      const v = this.data[field.name];
+      if (field.type === 'list') {
+        const arr = Array.isArray(v) ? v : [];
+        if (!arr.length) return '—';
+        return '<ul class="print-list">' + arr.map(item => '<li>' + field.itemFields.map(itf => `${itf.label}: ${fmt(item[itf.name])}`).join(' ／ ') + '</li>').join('') + '</ul>';
+      }
+      if (field.type === 'traitGroup') {
+        const obj = v || {};
+        const lines = field.traits.map((t, i) => obj[String(i)] ? `${obj[String(i)]} ${t}` : null).filter(Boolean);
+        return lines.length ? lines.join('<br>') : '—';
+      }
+      if (field.type === 'skillGroup') {
+        const obj = v || {};
+        const lines = field.skills.map((t, i) => obj[String(i)] ? `${obj[String(i)]} ${t}` : null).filter(Boolean);
+        return lines.length ? lines.join('<br>') : '—';
+      }
+      if (field.type === 'checkbox') return Array.isArray(v) && v.length ? v.join('、') : '—';
+      if (field.type === 'computed') return field.formula(this.data) || '—';
+      return fmt(v);
+    };
+
+    let html = `
+      <div class="print-page print-cover">
+        <h1>サポートブック</h1>
+        <div class="subtitle">医療・支援編</div>
+        <div style="font-size:18pt;margin-bottom:20mm;">${this.esc(this.data.fullName || '　　　　　　　')} 様</div>
+        <div class="footer">
+          作成日：${new Date().toLocaleDateString('ja-JP')}<br>
+          作成者：${this.esc(this.settings.ownerName || '')}<br><br>
+          株式会社 Lean on Me<br>
+          https://leanonme.co.jp
+        </div>
+      </div>
+    `;
+    for (const sec of SCHEMA.sections) {
+      html += `<div class="print-page">
+        <div class="print-title-bar">
+          <h2>${sec.icon} ${this.esc(sec.title)}</h2>
+          <div class="meta">${this.esc(this.data.fullName || '')} 様 / Lean on Me</div>
+        </div>`;
+      for (const step of sec.steps) {
+        html += `<div class="print-section"><h3>${this.esc(step.title)}</h3><div class="print-grid">`;
+        for (const f of step.fields) {
+          if (f.type === 'computed' && !f.label) continue;
+          if (!this.checkDependsOn(f.dependsOn)) continue;
+          const label = f.label || '';
+          const isLarge = f.type === 'textarea' || f.type === 'list' || f.type === 'traitGroup' || f.type === 'skillGroup';
+          if (isLarge) {
+            html += `<div class="label value-full">${this.esc(label)}</div>`;
+            html += `<div class="value-full">${renderValue(f)}</div>`;
+          } else {
+            html += `<div class="label">${this.esc(label)}</div>`;
+            html += `<div>${renderValue(f)}</div>`;
+          }
+        }
+        html += `</div></div>`;
+      }
+      html += `</div>`;
+    }
+    area.innerHTML = html;
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => App.init());
+</script>
+
+</body>
+</html>
